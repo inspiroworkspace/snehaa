@@ -57,6 +57,55 @@ body.curtain-open #curtain-left{transform:translateX(-101%)}body.curtain-open #c
 #footer-section .footer-name{font-family:"Italianno","Great Vibes",cursive!important;color:#873b53!important;font-size:clamp(3.2rem,11vw,5rem)!important;text-shadow:0 1px 0 rgba(255,255,255,.8)!important}
 #footer-section .footer-credit{font-family:"Tenor Sans",sans-serif!important;color:#75555b!important;opacity:.9!important;border-top:1px solid rgba(117,85,91,.16)!important;font-size:11px!important;letter-spacing:.04em!important}
 @media(max-width:480px){#hero .hero-card{width:94%!important}.scroll-indicator{bottom:1.6rem!important}#footer-section{padding-top:4rem!important}}
+
+/* Screenshot-driven footer cleanup */
+#footer-section{
+  background:linear-gradient(160deg,#fff8ef 0%,#f4ded5 52%,#edd0c7 100%)!important;
+  border-top:0!important;
+  border-radius:56px 56px 0 0!important;
+  margin-top:-1px!important;
+  padding:4.5rem 1.5rem 2rem!important;
+  box-shadow:0 -14px 40px rgba(107,49,65,.08)!important;
+  overflow:hidden!important;
+}
+#footer-section:before{content:"❦"!important;color:#a66b58!important;font-size:1.8rem!important;margin-bottom:1rem!important}
+#footer-section .footer-msg{
+  color:#5a3842!important;opacity:1!important;
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(1.12rem,4.7vw,1.35rem)!important;
+  font-weight:500!important;font-style:italic!important;
+  line-height:1.72!important;text-shadow:none!important;
+  max-width:540px!important;margin:0 auto 2.2rem!important;
+}
+#footer-section .footer-regards{
+  color:#9a694b!important;opacity:1!important;
+  font-family:"Tenor Sans",sans-serif!important;
+  letter-spacing:.28em!important;font-size:.72rem!important;
+  margin-bottom:.9rem!important;
+}
+#footer-section .footer-name{
+  color:#7e3049!important;opacity:1!important;
+  font-family:"Italianno","Great Vibes",cursive!important;
+  font-size:clamp(3.2rem,12vw,4.8rem)!important;
+  line-height:1!important;margin:.8rem 0 1.4rem!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+/* remove duplicate decorative couple name and bottom religious/credit clutter */
+#footer-section .footer-name ~ .footer-name,
+#footer-section .footer-credit{display:none!important}
+#hero .couple-name{
+  font-family:"Italianno","Great Vibes",cursive!important;
+  color:#842f4c!important;
+  font-size:clamp(3.25rem,13vw,5.4rem)!important;
+  font-weight:400!important;line-height:1.04!important;
+  letter-spacing:.015em!important;
+  text-shadow:0 2px 0 rgba(255,255,255,.9),0 8px 22px rgba(132,47,76,.10)!important;
+}
+#hero .amp{color:#c29a4a!important;font-size:3rem!important}
+@media(max-width:480px){
+ #footer-section{border-radius:44px 44px 0 0!important;padding:4rem 1.25rem 1.8rem!important}
+ #footer-section .footer-msg{font-size:1.1rem!important}
+}
 </style>
 <div id="curtain-left" class="wedding-curtain"></div><div id="curtain-right" class="wedding-curtain"></div><div id="petal-rain" aria-hidden="true"></div>
 <script>
