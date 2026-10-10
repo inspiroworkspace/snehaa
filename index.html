@@ -31,23 +31,59 @@
   <body>
     <div id="root"></div>
   <style>
-#click-fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9997}
-.wedding-curtain{position:fixed;top:0;width:50.5vw;height:100vh;z-index:9996;background:linear-gradient(180deg,#7a3045,#552337 55%,#3f1b2b);box-shadow:0 0 35px rgba(66,24,43,.35);transition:transform 1.8s cubic-bezier(.77,0,.175,1);pointer-events:none}
-#curtain-left{left:0;border-right:1px solid #d6aa50;transform:translateX(-100%)}#curtain-right{right:0;border-left:1px solid #d6aa50;transform:translateX(100%)}
+:root{--wine:#6d263f;--wine-dark:#431527;--rose:#b65f73;--cream:#fff8ea;--gold:#c99b45;--ink:#5a2435}
+html{scroll-behavior:smooth} body{background:linear-gradient(180deg,#fff8ed 0%,#f9eadf 48%,#fff6e8 100%)!important}
+#petal-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9995}
+.falling-petal{position:absolute;top:-12vh;width:18px;height:12px;border-radius:75% 20% 75% 25%;opacity:.78;filter:drop-shadow(0 3px 2px rgba(91,28,48,.12));animation:petalFall linear infinite}
+.falling-petal.rose{background:linear-gradient(135deg,#f6a0ad,#b94762)}
+.falling-petal.lotus{background:linear-gradient(135deg,#ffd4dc,#e9829b);border-radius:80% 15% 80% 15%}
+.falling-petal.marigold{width:13px;height:13px;border-radius:50% 50% 45% 55%;background:radial-gradient(circle at 35% 35%,#ffd86d,#e9a12c)}
+@keyframes petalFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}35%{transform:translate3d(28px,35vh,0) rotate(150deg)}70%{transform:translate3d(-22px,72vh,0) rotate(285deg)}100%{transform:translate3d(18px,112vh,0) rotate(430deg)}}
+.wedding-curtain{position:fixed;top:0;width:50.5vw;height:100vh;z-index:9996;pointer-events:none;overflow:hidden;background:repeating-linear-gradient(90deg,#5a1d33 0,#762a45 8%,#4b172b 17%,#7c3048 27%,#541a30 38%);box-shadow:inset 0 0 80px rgba(28,5,14,.42),0 0 35px rgba(55,14,31,.32);transition:transform 2.15s cubic-bezier(.72,0,.18,1)}
+.wedding-curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,220,145,.16),transparent 20%,transparent 80%,rgba(30,5,15,.25));border-bottom:12px solid #c99b45}
+#curtain-left{left:0;border-right:3px solid #c99b45;transform:translateX(-100%)}#curtain-right{right:0;border-left:3px solid #c99b45;transform:translateX(100%)}
 body.curtain-closing #curtain-left,body.curtain-closing #curtain-right{transform:translateX(0)}
-body.curtain-open #curtain-left{transform:translateX(-100%)}body.curtain-open #curtain-right{transform:translateX(100%)}
+body.curtain-open #curtain-left{transform:translateX(-101%)}body.curtain-open #curtain-right{transform:translateX(101%)}
+body.invitation-polished section>div,body.invitation-polished main>div{border-radius:24px}
+body.invitation-polished .ganesh-polish-card{margin:18px auto!important;padding:24px 18px!important;max-width:min(92vw,760px)!important;background:linear-gradient(145deg,rgba(255,250,238,.96),rgba(255,239,221,.94))!important;border:1px solid rgba(201,155,69,.55)!important;box-shadow:0 16px 45px rgba(94,32,52,.12),inset 0 0 0 5px rgba(255,255,255,.35)!important;border-radius:28px!important}
+body.invitation-polished .ganesh-one-line{white-space:nowrap!important;font-weight:700!important;letter-spacing:.04em!important;color:#7a2943!important;text-shadow:0 1px 0 #fff!important}
+body.invitation-polished .ganesh-mantra{line-height:1.75!important;color:#6b3a45!important}
+@media(max-width:480px){.falling-petal{width:14px;height:10px}.falling-petal.marigold{width:11px;height:11px}.ganesh-one-line{font-size:clamp(17px,5vw,22px)!important}}
+@media(prefers-reduced-motion:reduce){.falling-petal{animation-duration:14s!important}.wedding-curtain{transition-duration:.8s}}
 </style>
-<div id="curtain-left" class="wedding-curtain"></div><div id="curtain-right" class="wedding-curtain"></div><canvas id="click-fireworks"></canvas>
+<div id="curtain-left" class="wedding-curtain"></div><div id="curtain-right" class="wedding-curtain"></div><div id="petal-rain" aria-hidden="true"></div>
 <script>
 (function(){
- const cv=document.getElementById('click-fireworks'),x=cv.getContext('2d');let ps=[],running=false;
- function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
- const cols=['#d4af37','#f4d27a','#b64f68','#7c3045','#fff0cf','#e8898f'];
- function burst(px,py){for(let i=0;i<72;i++){let a=Math.random()*Math.PI*2,s=2+Math.random()*7;ps.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.012+Math.random()*.018,r:1.2+Math.random()*2.2,c:cols[(Math.random()*cols.length)|0]})}if(!running){running=true;requestAnimationFrame(draw)}}
- function draw(){x.clearRect(0,0,innerWidth,innerHeight);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=p.d;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.shadowBlur=7;x.shadowColor=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}x.globalAlpha=1;x.shadowBlur=0;if(ps.length)requestAnimationFrame(draw);else running=false}
- addEventListener('pointerdown',e=>burst(e.clientX,e.clientY),{passive:true});
- let introWasVisible=true,done=false;
- const watch=setInterval(()=>{const intro=document.querySelector('.video-intro');const visible=intro&&getComputedStyle(intro).display!=='none';if(introWasVisible&&!visible&&!done){done=true;document.body.classList.add('curtain-closing');setTimeout(()=>{document.body.classList.add('curtain-open');burst(innerWidth*.25,innerHeight*.35);burst(innerWidth*.75,innerHeight*.35)},350);setTimeout(()=>{document.body.classList.remove('curtain-closing')},2300)}introWasVisible=!!visible;if(!intro&&done)clearInterval(watch)},120);
+ const rain=document.getElementById('petal-rain');
+ const types=['rose','lotus','marigold'];
+ for(let i=0;i<24;i++){const p=document.createElement('i');p.className='falling-petal '+types[i%types.length];p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform='scale('+(0.65+Math.random()*.75)+')';rain.appendChild(p)}
+ function polish(){
+   document.body.classList.add('invitation-polished');
+   const all=[...document.querySelectorAll('h1,h2,h3,p,div,span')];
+   let ganesh=null,mantra=null;
+   for(const el of all){
+     const t=(el.textContent||'').trim();
+     if(!ganesh && /ganeshaya|गणेशाय/i.test(t) && t.length<120) ganesh=el;
+     if(!mantra && /vakrat|वक्रतुंड|वक्रतुण्ड/i.test(t) && t.length<320) mantra=el;
+   }
+   if(ganesh){
+     ganesh.textContent='॥ श्री गणेशाय नमः ॥';ganesh.classList.add('ganesh-one-line');
+     let card=ganesh.closest('section > div')||ganesh.parentElement;if(card)card.classList.add('ganesh-polish-card');
+   }
+   if(mantra){
+     mantra.innerHTML='वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥';mantra.classList.add('ganesh-mantra');
+     let card=mantra.closest('section > div')||mantra.parentElement;if(card)card.classList.add('ganesh-polish-card');
+   }
+ }
+ const mo=new MutationObserver(polish);mo.observe(document.getElementById('root'),{childList:true,subtree:true});polish();
+ let introSeen=false,revealed=false;
+ const watch=setInterval(()=>{
+   const intro=document.querySelector('.video-intro');
+   const visible=!!(intro&&getComputedStyle(intro).display!=='none'&&intro.getBoundingClientRect().height>0);
+   if(visible) introSeen=true;
+   if(introSeen&&!visible&&!revealed){revealed=true;document.body.classList.add('curtain-closing');setTimeout(()=>document.body.classList.add('curtain-open'),700);setTimeout(()=>document.body.classList.remove('curtain-closing'),3000)}
+   if(!intro&&revealed)clearInterval(watch);
+ },120);
 })();
 </script></body>
 </html>
