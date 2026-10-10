@@ -40,6 +40,23 @@
 body.curtain-show #curtain-left,body.curtain-show #curtain-right{transform:translateX(0)}
 body.curtain-open #curtain-left{transform:translateX(-101%)}body.curtain-open #curtain-right{transform:translateX(101%)}
 @media(prefers-reduced-motion:reduce){.falling-petal{animation-duration:14s!important}.wedding-curtain{transition-duration:.7s}}
+
+/* Refined first invitation card + footer */
+#hero{padding:2.2rem 1rem 5rem!important;background:linear-gradient(180deg,#fff8ef 0%,#f9ebe3 55%,#fff9f1 100%)!important}
+#hero .hero-card{max-width:600px!important;background:linear-gradient(150deg,rgba(255,253,247,.98),rgba(255,242,231,.98))!important;border:1px solid rgba(190,143,65,.58)!important;border-radius:28px!important;padding:clamp(1.7rem,5vw,2.7rem) clamp(1.25rem,5vw,2.5rem)!important;box-shadow:0 18px 48px rgba(99,42,56,.13),inset 0 0 0 5px rgba(255,255,255,.48)!important;gap:1rem!important}
+#hero .hero-card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,155,69,.24);border-radius:21px;pointer-events:none}
+#hero .hero-icon{width:82px!important;height:82px!important;margin-bottom:.2rem}
+#hero .god-quote{font-family:"Cormorant Garamond",Georgia,serif!important;color:#6e3344!important;font-size:1.08rem!important;line-height:1.65!important}
+#hero .intro-text{font-family:"Cormorant Garamond",Georgia,serif!important;color:#754353!important;font-size:1.12rem!important;line-height:1.6!important}
+#hero .couple-name{font-family:"Italianno","Great Vibes",cursive!important;color:#8b3150!important;text-shadow:0 1px 0 #fff;font-size:clamp(3.1rem,13vw,5.3rem)!important;line-height:1.08!important}
+#hero .parent-sub{font-family:"Cormorant Garamond",Georgia,serif!important;color:#5e4650!important;font-size:1.04rem!important;line-height:1.55!important}
+#footer-section{background:linear-gradient(180deg,#f7e6df 0%,#efd4cc 100%)!important;border-top:1px solid rgba(178,126,71,.35)!important;padding:5rem 1.5rem 2.2rem!important;position:relative}
+#footer-section:before{content:"❦";display:block;color:#a36b52;font-size:2rem;margin-bottom:1.2rem}
+#footer-section .footer-msg{font-family:"Cormorant Garamond",Georgia,serif!important;color:#5b3a42!important;font-size:1.18rem!important;font-style:italic!important;line-height:1.8!important;max-width:560px!important}
+#footer-section .footer-regards{font-family:"Tenor Sans",sans-serif!important;color:#8b5a4b!important;letter-spacing:.2em!important;font-size:.72rem!important}
+#footer-section .footer-name{font-family:"Italianno","Great Vibes",cursive!important;color:#873b53!important;font-size:clamp(3.2rem,11vw,5rem)!important;text-shadow:0 1px 0 rgba(255,255,255,.8)!important}
+#footer-section .footer-credit{font-family:"Tenor Sans",sans-serif!important;color:#75555b!important;opacity:.9!important;border-top:1px solid rgba(117,85,91,.16)!important;font-size:11px!important;letter-spacing:.04em!important}
+@media(max-width:480px){#hero .hero-card{width:94%!important}.scroll-indicator{bottom:1.6rem!important}#footer-section{padding-top:4rem!important}}
 </style>
 <div id="curtain-left" class="wedding-curtain"></div><div id="curtain-right" class="wedding-curtain"></div><div id="petal-rain" aria-hidden="true"></div>
 <script>
