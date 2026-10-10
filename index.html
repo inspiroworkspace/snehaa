@@ -106,6 +106,14 @@ body.curtain-open #curtain-left{transform:translateX(-101%)}body.curtain-open #c
  #footer-section{border-radius:44px 44px 0 0!important;padding:4rem 1.25rem 1.8rem!important}
  #footer-section .footer-msg{font-size:1.1rem!important}
 }
+
+/* Final footer visibility + duplicate cleanup */
+#footer-section{background:linear-gradient(155deg,#fff9f1 0%,#f6e1d8 55%,#efd2c8 100%)!important;color:#4d3038!important}
+#footer-section *{text-shadow:none!important}
+#footer-section .footer-msg{color:#4d3038!important;opacity:1!important;visibility:visible!important}
+#footer-section .footer-regards{color:#98633f!important;opacity:1!important;visibility:visible!important}
+#footer-section .footer-name{color:#7d2947!important;opacity:1!important;visibility:visible!important}
+#footer-section .footer-credit{display:none!important}
 </style>
 <div id="curtain-left" class="wedding-curtain"></div><div id="curtain-right" class="wedding-curtain"></div><div id="petal-rain" aria-hidden="true"></div>
 <script>
@@ -132,6 +140,27 @@ body.curtain-open #curtain-left{transform:translateX(-101%)}body.curtain-open #c
    const observer=new MutationObserver(()=>{if(bindVideo())observer.disconnect()});
    observer.observe(document.getElementById('root'),{childList:true,subtree:true});
  }
+})();
+</script>
+<script>
+(function footerCleanup(){
+ function clean(){
+  const footer=document.querySelector('#footer-section'); if(!footer)return;
+  const els=[...footer.querySelectorAll('*')];
+  let regardsSeen=false,nameSeen=false;
+  els.forEach(el=>{
+   if(el.children.length) return;
+   const t=(el.textContent||'').replace(/\s+/g,' ').trim();
+   if(/warm\s*regards?/i.test(t)){
+     if(regardsSeen){el.style.display='none'}else{regardsSeen=true;el.textContent='WARM REGARDS';el.classList.add('footer-regards')}
+   }
+   if(/^(neha\s*&\s*shani|shani\s*&\s*neha)$/i.test(t)){
+     if(nameSeen){el.style.display='none'}else{nameSeen=true;el.textContent='Neha & Shani';el.classList.add('footer-name')}
+   }
+   if(/[ॐ]|शिव|पार्वती|कृष्ण|राधा/i.test(t)){el.style.display='none'}
+  });
+ }
+ clean(); const o=new MutationObserver(clean);o.observe(document.getElementById('root'),{childList:true,subtree:true});
 })();
 </script></body>
 </html>
